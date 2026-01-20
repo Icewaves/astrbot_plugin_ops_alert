@@ -1,0 +1,83 @@
+{
+  "enable_webhook": {
+    "type": "bool",
+    "description": "启用 HTTP Webhook 服务",
+    "hint": "是否启动 HTTP Webhook 服务器接收告警数据",
+    "default": true
+  },
+  "webhook_port": {
+    "type": "int",
+    "description": "Webhook 服务端口",
+    "hint": "HTTP Webhook 服务器监听的端口号",
+    "default": 8081
+  },
+  "enable_websocket": {
+    "type": "bool",
+    "description": "启用 WebSocket 服务",
+    "hint": "是否启动 WebSocket 服务器接收告警数据",
+    "default": false
+  },
+  "websocket_port": {
+    "type": "int",
+    "description": "WebSocket 服务端口",
+    "hint": "WebSocket 服务器监听的端口号",
+    "default": 8082
+  },
+  "min_alert_level": {
+    "type": "string",
+    "description": "最低告警级别",
+    "hint": "只转发此级别及以上的告警消息",
+    "default": "信息",
+    "options": [
+      "信息",
+      "警告",
+      "严重"
+    ]
+  },
+  "default_target_session": {
+    "type": "string",
+    "description": "默认目标会话",
+    "hint": "当没有匹配的路由规则时使用的默认目标会话 unified_msg_origin，可在日志中查看。支持多个会话，用英文逗号分隔，例如: qq_group_123456789,qq_group_987654321",
+    "default": ""
+  },
+  "routing_rules_json": {
+    "type": "text",
+    "description": "路由规则配置（JSON格式）",
+    "hint": "使用 JSON 数组格式配置路由规则，可添加任意数量的规则。格式参考下方示例",
+    "default": "[]",
+    "editor_mode": true,
+    "editor_language": "json"
+  },
+  "routing_rules_example": {
+    "type": "text",
+    "description": "📋 路由规则配置示例",
+    "hint": "复制此示例到上方的配置中，然后根据需要修改",
+    "default": "[\n  {\n    \"enabled\": true,\n    \"condition_type\": \"告警级别\",\n    \"condition_value\": \"严重\",\n    \"target_session\": \"qq_group_123456789\"\n  },\n  {\n    \"enabled\": true,\n    \"condition_type\": \"标题包含\",\n    \"condition_value\": \"数据库,服务器\",\n    \"target_session\": \"qq_group_987654321\"\n  },\n  {\n    \"enabled\": false,\n    \"condition_type\": \"描述包含\",\n    \"condition_value\": \"磁盘\",\n    \"target_session\": \"qq_group_111111111\"\n  }\n]",
+    "invisible": false
+  },
+  "message_template_type": {
+    "type": "string",
+    "description": "消息模板类型",
+    "hint": "选择预设模板或使用自定义模板",
+    "default": "默认",
+    "options": [
+      "默认",
+      "简洁",
+      "详细",
+      "表情符号",
+      "自定义"
+    ]
+  },
+  "message_template_custom": {
+    "type": "text",
+    "description": "自定义消息模板",
+    "hint": "仅当模板类型选择 自定义 时生效。使用 Jinja2 语法，可用变量: alert_id, level, title, description, timestamp, url",
+    "default": ""
+  },
+  "websocket_heartbeat_interval": {
+    "type": "int",
+    "description": "WebSocket 心跳间隔(秒)",
+    "hint": "WebSocket 服务器发送心跳 ping 的时间间隔",
+    "default": 30
+  }
+}
